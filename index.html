@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Menna Ahmed — Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f2345;
+    --navy2: #1b3a6b;
+    --gold: #c8a84b;
+    --gold2: #e8c97a;
+    --cream: #f8f5ef;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --dark: #1a1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(15,35,69,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,168,75,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 5vw;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%;
+    padding-top: 80px;
+  }
+  .hero-text { animation: fadeUp 0.9s ease both; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--gold);
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    color: var(--white); line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .hero-name em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6);
+    line-height: 1.7; max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 2rem; border-radius: 0.4rem;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(200,168,75,0.5); color: var(--gold);
+    padding: 0.85rem 2rem; border-radius: 0.4rem;
+    font-weight: 500; font-size: 0.9rem; text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(200,168,75,0.08); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem; margin-top: 3rem; padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--gold); font-weight: 700;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; letter-spacing: 0.06em; }
+
+  .hero-visual {
+    animation: fadeUp 0.9s 0.2s ease both;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 1rem; padding: 1.4rem 1.8rem;
+    backdrop-filter: blur(8px);
+  }
+  .hero-card-label { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .hero-card-val { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); }
+  .hero-card-sub { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; }
+  .hero-cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* decorative bg */
+  #hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,168,75,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: ''; position: absolute; bottom: -100px; left: 10%;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(27,58,107,0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 5vw; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); color: var(--navy); line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-desc { font-size: 1rem; color: var(--gray); line-height: 1.8; max-width: 540px; }
+  .divider-gold {
+    width: 3.5rem; height: 3px; background: var(--gold);
+    border-radius: 2px; margin: 1.2rem 0 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+  .about-skills { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .skill-item label {
+    font-size: 0.82rem; font-weight: 600; color: var(--navy);
+    display: flex; justify-content: space-between; margin-bottom: 0.4rem;
+  }
+  .skill-bar { height: 5px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+  .skill-fill {
+    height: 100%; background: linear-gradient(90deg, var(--navy2), var(--gold));
+    border-radius: 3px; animation: grow 1.2s ease both;
+    transform-origin: left;
+  }
+  @keyframes grow { from { width: 0 !important; } }
+
+  .about-right p { font-size: 1rem; color: var(--gray); line-height: 1.85; margin-bottom: 1.2rem; }
+  .achievement-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    color: var(--white); padding: 1rem 1.5rem; border-radius: 0.75rem;
+    margin-top: 1rem; border-left: 4px solid var(--gold);
+  }
+  .badge-icon { font-size: 1.8rem; }
+  .badge-text strong { display: block; font-size: 0.9rem; font-weight: 600; }
+  .badge-text span { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+  .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
+
+  .project-card {
+    background: var(--white); border-radius: 1.2rem; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(15,35,69,0.12); }
+
+  .project-img-wrap { position: relative; overflow: hidden; height: 220px; }
+  .project-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .project-card:hover .project-img-wrap img { transform: scale(1.05); }
+  .project-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15,35,69,0.85) 0%, transparent 60%);
+    display: flex; align-items: flex-end; padding: 1.2rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover .project-overlay { opacity: 1; }
+  .overlay-tag {
+    background: var(--gold); color: var(--navy);
+    padding: 0.3rem 0.8rem; border-radius: 2rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+  }
+
+  .project-body { padding: 1.5rem; }
+  .project-tool {
+    display: inline-block; background: rgba(27,58,107,0.08);
+    color: var(--navy2); padding: 0.25rem 0.7rem; border-radius: 2rem;
+    font-size: 0.72rem; font-weight: 600; margin-bottom: 0.8rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--navy); margin-bottom: 0.6rem; line-height: 1.3;
+  }
+  .project-desc { font-size: 0.86rem; color: var(--gray); line-height: 1.7; margin-bottom: 1.2rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--cream); color: var(--navy2);
+    padding: 0.2rem 0.65rem; border-radius: 2rem;
+    font-size: 0.7rem; font-weight: 500;
+    border: 1px solid rgba(27,58,107,0.12);
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-desc { color: rgba(255,255,255,0.55); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 1rem; padding: 1.5rem; text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(200,168,75,0.5); transform: translateY(-4px); }
+  .skill-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .skill-name { font-weight: 600; color: var(--white); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .skill-sub { font-size: 0.75rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+
+  /* ── CERTIFICATIONS ── */
+  #certs { background: var(--white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1.5rem; }
+  .cert-card {
+    border: 1.5px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .cert-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(200,168,75,0.1); }
+  .cert-icon {
+    width: 44px; height: 44px; border-radius: 0.75rem;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .cert-name { font-weight: 600; color: var(--navy); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .cert-issuer { font-size: 0.78rem; color: var(--gray); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--navy) 0%, #0a1628 100%);
+    text-align: center;
+  }
+  #contact .section-title { color: var(--white); }
+  #contact .section-desc { color: rgba(255,255,255,0.55); margin: 0 auto 3rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(200,168,75,0.2);
+    color: var(--white); text-decoration: none; padding: 0.9rem 1.8rem;
+    border-radius: 0.75rem; font-size: 0.9rem; font-weight: 500;
+    transition: all 0.3s;
+  }
+  .contact-link:hover { background: rgba(200,168,75,0.12); border-color: var(--gold); color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080f1e; text-align: center;
+    padding: 1.8rem; font-size: 0.8rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    z-index: 999; display: none; align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 1.2rem; overflow: hidden;
+    max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto;
+  }
+  .modal img { width: 100%; display: block; }
+  .modal-info { padding: 1.5rem 2rem; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 0.5rem; }
+  .modal-desc { font-size: 0.92rem; color: var(--gray); line-height: 1.75; }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--white); border: none; border-radius: 50%;
+    width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Menna Ahmed</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-tag">📊 Data Analyst · Web Developer · Graphic Designer</div>
+      <h1 class="hero-name">Menna<br/><em>Ahmed Ali</em></h1>
+      <p class="hero-subtitle">
+        Transforming raw data into actionable insights. Specialized in Power BI & Excel dashboards, with a proven track record — Top 4 project across Luxor Governorate.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="https://www.linkedin.com/in/menna-ahmed-ali-5407593a8" target="_blank" class="btn-outline">LinkedIn ↗</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div>
+          <div class="stat-num">Top 4</div>
+          <div class="stat-label">Luxor Governorate</div>
+        </div>
+        <div>
+          <div class="stat-num">ICDL</div>
+          <div class="stat-label">Certified</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-label">Latest Project</div>
+        <div class="hero-card-val">Netflix Dashboard</div>
+        <div class="hero-card-sub">6,170 titles · 556 countries · Power BI</div>
+      </div>
+      <div class="hero-cards-row">
+        <div class="hero-card">
+          <div class="hero-card-label">Adidas US</div>
+          <div class="hero-card-val">$900M</div>
+          <div class="hero-card-sub">Total Revenue Analyzed</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-label">Global Sales</div>
+          <div class="hero-card-val">1BN</div>
+          <div class="hero-card-sub">Total Sales · 6 Countries</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Tools</div>
+        <div class="hero-card-val" style="font-size:1.1rem; color: rgba(255,255,255,0.8); font-family:'DM Sans',sans-serif; font-weight:400;">
+          Power BI &nbsp;·&nbsp; Excel &nbsp;·&nbsp; HTML/CSS &nbsp;·&nbsp; Graphic Design
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-title">Data-Driven &amp;<br/>Detail-Oriented</h2>
+        <div class="divider-gold"></div>
+        <div class="about-skills">
+          <div class="skill-item">
+            <label><span>Power BI</span><span>98%</span></label>
+            <div class="skill-bar"><div class="skill-fill" style="width:98%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Microsoft Excel</span><span>96%</span></label>
+            <div class="skill-bar"><div class="skill-fill" style="width:96%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Data Cleaning &amp; Analysis</span><span>100%</span></label>
+            <div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Web Development</span><span>75%</span></label>
+            <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Graphic Design</span><span>80%</span></label>
+            <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <p>
+          I'm a Computer &amp; Information Technology student based in Luxor, Egypt, with a strong passion for turning complex data into clear, visual stories. I believe every dataset has a story — my job is to find it.
+        </p>
+        <p>
+          I completed a competitive Spanish Data Analysis Scholarship, where I worked on real-world datasets from companies like Amazon, Netflix, and Adidas — building fully interactive dashboards using Power BI and advanced Excel.
+        </p>
+        <p>
+          Beyond data, I design websites and create graphic content including logos, menus, and branded visuals — bringing a creative edge to everything I build.
+        </p>
+        <div class="achievement-badge">
+          <div class="badge-icon">🏆</div>
+          <div class="badge-text">
+            <strong>Top 4 Project — Luxor Governorate</strong>
+            <span>Spanish Data Analysis Scholarship · 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="projects-header">
+      <div>
+        <div class="section-label">My Work</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="divider-gold" style="margin-bottom:0"></div>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Amazon Prime Video Project -->
+      <div class="project-card" onclick="openModal('amazon')">
+        <div class="project-img-wrap">
+          <img src="amazon.jpeg" alt="Amazon Prime Video Dashboard"/>
+          <div class="project-overlay"><span class="overlay-tag">Click to Enlarge</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI</span>
+          <h3 class="project-title">Amazon Prime Video Dashboard</h3>
+          <p class="project-desc">Interactive dashboard analyzing 10K+ shows across 87 countries — tracking top genres, TV shows by country, content types, and growth trends over time.</p>
+          <div class="project-tags">
+            <span class="tag">10K Shows</span><span class="tag">87 Countries</span><span class="tag">Genre Analysis</span><span class="tag">Geo Map</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Netflix Content Analysis Project -->
+      <div class="project-card" onclick="openModal('netflix')">
+        <div class="project-img-wrap">
+          <img src="netflix.jpeg" alt="Netflix Dashboard"/>
+          <div class="project-overlay"><span class="overlay-tag">Click to Enlarge</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI</span>
+          <h3 class="project-title">Netflix Content Analysis</h3>
+          <p class="project-desc">Comprehensive analysis of 6,170 Netflix titles — exploring top genres, content ratings, titles by year, country distribution, and directors data across 556 countries.</p>
+          <div class="project-tags">
+            <span class="tag">6,170 Titles</span><span class="tag">556 Countries</span><span class="tag">Ratings</span><span class="tag">Trends</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Adidas US Sales Dashboard (Power BI) -->
+      <div class="project-card" onclick="openModal('adidas1')">
+        <div class="project-img-wrap">
+          <img src="adidas1.jpeg" alt="Adidas US Sales Dashboard"/>
+          <div class="project-overlay"><span class="overlay-tag">Click to Enlarge</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI</span>
+          <h3 class="project-title">Adidas US Sales Dashboard</h3>
+          <p class="project-desc">Multi-page Power BI report analyzing $900M revenue and 2M units sold — with regional performance, product breakdown, sales trends, and profit margin analysis.</p>
+          <div class="project-tags">
+            <span class="tag">$900M Revenue</span><span class="tag">37% Margin</span><span class="tag">8 Pages</span><span class="tag">Regional</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Adidas Sales Dashboard 2023 (Excel) -->
+      <div class="project-card" onclick="openModal('adidas2')">
+        <div class="project-img-wrap">
+          <img src="adidas.jpeg" alt="Adidas Sales Dashboard 2023"/>
+          <div class="project-overlay"><span class="overlay-tag">Click to Enlarge</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Excel</span>
+          <h3 class="project-title">Adidas Sales Dashboard 2023</h3>
+          <p class="project-desc">Excel dashboard tracking monthly sales vs. targets, customer satisfaction, and regional performance with slicers for month, quarter, and region filtering.</p>
+          <div class="project-tags">
+            <span class="tag">Excel</span><span class="tag">KPIs</span><span class="tag">Monthly Trends</span><span class="tag">Slicers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Sales Analysis Project (Power BI) -->
+      <div class="project-card" onclick="openModal('global')">
+        <div class="project-img-wrap">
+          <img src="global1.jpeg" alt="Global Sales Dashboard"/>
+          <div class="project-overlay"><span class="overlay-tag">Click to Enlarge</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Power BI</span>
+          <h3 class="project-title">Global Sales Analysis</h3>
+          <p class="project-desc">Dashboard analyzing 1BN total sales across 6 countries (Egypt, France, Saudi Arabia, US, UK, Japan) — covering qty by gender, category breakdown, and year-over-year trends.</p>
+          <div class="project-tags">
+            <span class="tag">1BN Sales</span><span class="tag">6 Countries</span><span class="tag">590M Profit</span><span class="tag">18K Orders</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Sales Dashboard (Excel) -->
+      <div class="project-card" onclick="openModal('sales')">
+        <div class="project-img-wrap">
+          <img src="sales.jpeg" alt="Monthly Sales Dashboard"/>
+          <div class="project-overlay"><span class="overlay-tag">Click to Enlarge</span></div>
+        </div>
+        <div class="project-body">
+          <span class="project-tool">Excel</span>
+          <h3 class="project-title">Monthly Sales Dashboard</h3>
+          <p class="project-desc">Comprehensive sales analysis tracking total sales by month and year — with product performance ranking, city-level breakdown, and year-over-year comparison (2019 vs 2020).</p>
+          <div class="project-tags">
+            <span class="tag">Excel</span><span class="tag">Time Series</span><span class="tag">Product Ranking</span><span class="tag">City Analysis</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--gold)">What I Use</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="divider-gold"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Power BI</div>
+        <div class="skill-sub">Dashboards, DAX, Data Modeling, Visualizations</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📗</div>
+        <div class="skill-name">Microsoft Excel</div>
+        <div class="skill-sub">Pivot Tables, Advanced Functions, Charts, ICDL Certified</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧹</div>
+        <div class="skill-name">Data Cleaning</div>
+        <div class="skill-sub">Data Transformation, Quality Checks, Processing</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Web Development</div>
+        <div class="skill-sub">HTML, CSS, Responsive Design, Front-End UI</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Graphic Design</div>
+        <div class="skill-sub">Logos, Menus, Branding, Digital Content</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📢</div>
+        <div class="skill-name">Digital Marketing</div>
+        <div class="skill-sub">Content Strategy, Social Media, Branding</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗣️</div>
+        <div class="skill-name">Presentation</div>
+        <div class="skill-sub">Business Storytelling, PowerPoint, Public Speaking</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">👩‍💼</div>
+        <div class="skill-name">Leadership</div>
+        <div class="skill-sub">Women's Leadership Training, Decision Making, Team Communication</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-inner">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications &amp; Training</h2>
+    <div class="divider-gold"></div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">Spanish Data Analysis Scholarship</div>
+          <div class="cert-issuer">Competitive Program · Top 4 Project, Luxor Governorate · 2024</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💻</div>
+        <div>
+          <div class="cert-name">ICDL Certification</div>
+          <div class="cert-issuer">International Computer Driving Licence · Microsoft Office Suite</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <div>
+          <div class="cert-name">Excel &amp; Power BI Course</div>
+          <div class="cert-issuer">Udemy · Advanced Data Analysis &amp; Dashboard Design</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📢</div>
+        <div>
+          <div class="cert-name">Digital Marketing Course</div>
+          <div class="cert-issuer">Udemy · Content Strategy, Social Media &amp; Online Branding</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏦</div>
+        <div>
+          <div class="cert-name">Presentation Skills Training</div>
+          <div class="cert-issuer">Banque Misr Collaboration · Business Communication</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚡</div>
+        <div>
+          <div class="cert-name">Soft &amp; Hard Skills Training</div>
+          <div class="cert-issuer">Professional Development · Time Management &amp; Problem Solving</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">👩‍💼</div>
+        <div>
+          <div class="cert-name">Women's Leadership Skills</div>
+          <div class="cert-issuer">Leadership Initiative · Decision Making &amp; Empowerment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--gold)">Get In Touch</div>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-desc">Open to data analysis opportunities, freelance projects, and collaborations. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:menna17ahmed172006@gmail.com" class="contact-link">✉️ menna17ahmed172006@gmail.com</a>
+      <a href="tel:+201055968197" class="contact-link">📞 +20 1055968197</a>
+      <a href="https://www.linkedin.com/in/menna-ahmed-ali-5407593a8" target="_blank" class="contact-link">🔗 LinkedIn Profile</a>
+      <a href="#" class="contact-link">📍 Luxor, Egypt</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Menna Ahmed Ali · Data Analyst · Luxor, Egypt
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="modalImg" src="" alt=""/>
+    <div class="modal-info">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  amazon: {
+    img: 'amazon.jpeg',
+    title: 'Amazon Prime Video Dashboard',
+    desc: 'Interactive Power BI dashboard analyzing the complete Amazon Prime Video catalog — 10K shows, 2K TV shows, 8K movies across 87 countries. Features genre breakdown, country-level distribution via geo map, TV show trends over time, and content type comparisons with dynamic filters.'
+  },
+  netflix: {
+    img: 'netflix.jpeg',
+    title: 'Netflix Content Analysis Dashboard',
+    desc: 'Power BI report covering 6,170 Netflix titles with 1,526 recently added, spanning 556 countries and 3,302 directors. Includes top genres (Documentaries, Stand-Up Comedy, Dramas), content type split (Movies vs TV Shows), top ratings (TV-MA, TV-14), titles trend by year, and top producing countries.'
+  },
+  adidas1: {
+    img: 'adidas1.jpeg',
+    title: 'Adidas US Sales Dashboard — Full Report',
+    desc: 'Comprehensive 8-page Power BI report on Adidas US operations. Key metrics: $900M revenue, $332M profit, 2M units sold, 37% profit margin. Pages cover regional performance (West leads), sales trends by month, product category drivers, sales distribution by method, retailer breakdown, and geo map visualization.'
+  },
+  adidas2: {
+    img: 'adidas2.jpg',
+    title: 'Adidas Sales Dashboard 2023 — Excel',
+    desc: 'Advanced Excel dashboard with dynamic slicers for month, quarter, and region. Tracks $4,550 in sales, $647 profit, 842 customers. Charts include customers per month vs year trend lines, customer satisfaction rate (58%), monthly sales vs target area chart, and regional bar comparison across Argentina, Brazil, Chile, and more.'
+  },
+  global: {
+    img: 'global1.jpeg',
+    title: 'Global E-Commerce Sales Analysis',
+    desc: 'Power BI dashboard covering global sales across France, Saudi Arabia, US, UK, Egypt, and Japan. Total metrics: 2M quantity, 590M profit, 18K orders, 1BN sales. Features gender-based quantity breakdown, orders by country, sales vs quantity dual-axis chart, category performance (Home, Electronics, Fashion, Sports), and year-over-year sales from 2021–2024.'
+  },
+  sales: {
+    img: 'sales.jpeg',
+    title: 'Monthly Sales Performance Dashboard',
+    desc: 'Excel dashboard with interactive month filter. Tracks total monthly sales trends with a peak in December, product-level ranking (MacBook Pro and ThinkPad Laptop lead), city performance (San Francisco tops), and year comparison between 2019 and 2020 using a pie chart breakdown.'
+  }
+};
+
+function openModal(key) {
+  const p = projects[key];
+  if(p){
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal({target: document.getElementById('modalOverlay')}); });
+</script>
+</body>
+</html>
+```
